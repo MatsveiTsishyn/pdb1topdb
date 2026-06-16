@@ -1,0 +1,37 @@
+
+# Pip Build Setup --------------------------------------------------------------
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# Pip Package Metadata ---------------------------------------------------------
+[project]
+name = "pdb1topdb"
+version = "1.0.0"
+description = "Convert protien 3D structure BioUnit file ('.pdb1') to a standard 3D structure file ('.pdb')."
+readme = "README.md"
+authors = [
+  { name = "Matsvei Tsishyn", email = "matsvei.tsishyn@protonmail.com" },
+]
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: C++",
+  "Programming Language :: C",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Bio-Informatics"
+]
+urls = { Homepage = "https://github.com/MatsveiTsishyn/pdb1topdb" }
+
+# Entry Points for CLI ---------------------------------------------------------
+[project.scripts]
+pdb1topdb = "pdb1topdb.cli:main"
+pdb1topdb-folder = "pdb1topdb.cli_folder:main"
+
+# Setup pip Package ------------------------------------------------------------
+# this finds all the python packages recursively
+[tool.setuptools]
+packages = { find = {} }
+include-package-data = true
